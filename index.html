@@ -2,39 +2,155 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>Bazar Huambo</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bazar do Huambo</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f6f8;
+    }
+
+    header{
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('huambo.jpg');
+      background-size:cover;
+      background-position:center;
+      color:white;
+      padding:80px 20px;
+      text-align:center;
+      font-size:36px;
+      font-weight:bold;
+      letter-spacing:1px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:40px auto;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .info{
+      padding:15px;
+    }
+
+    .title{
+      font-size:18px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .price{
+      color:#198754;
+      font-weight:bold;
+      margin-bottom:12px;
+    }
+
+    .btn{
+      display:block;
+      text-align:center;
+      padding:12px;
+      background:#0d6efd;
+      color:white;
+      text-decoration:none;
+      border-radius:8px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#0b5ed7;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      color:#666;
+      margin-top:40px;
+    }
+  </style>
 </head>
 <body>
-<body>
 
-
-  <div class="overlay">
-    <h1>Bazar Huambo</h1>
-    <p>Compre e venda no Huambo</p>
-  </div>
-</div>
 <header>
-  
-
+  Bazar do Huambo
 </header>
 
-<main>
-  <h2>Produtos disponíveis</h2>
-
-  <div id="produtos" class="grid-produtos">
-    <!-- Produtos entram aqui -->
-  </div>
-</main>
+<section class="container" id="products"></section>
 
 <footer>
-  <p>© 2026 • Bazar Huambo</p>
+  © 2026 Bazar do Huambo - Todos os direitos reservados
 </footer>
 
-<script src="script.js"></script>
+<script>
 
+// PRODUTOS — basta trocar as URLs pelas imagens do Cloudinary
+const products = [
+  {
+    name:"iPhone 13",
+    price:"450.000 Kz",
+    image:"https://res.cloudinary.com/demo/image/upload/iphone.jpg",
+    link:"https://wa.me/244923260159"
+  },
+  {
+    name:"Tênis Nike",
+    price:"35.000 Kz",
+    image:"https://res.cloudinary.com/demo/image/upload/shoes.jpg",
+    link:"https://wa.me/244923260159"
+  },
+  {
+    name:"Smart TV 50\"",
+    price:"300.000 Kz",
+    image:"https://res.cloudinary.com/demo/image/upload/tv.jpg",
+    link:"https://wa.me/244923260159"
+  }
+];
 
-</body>
+const container = document.getElementById("products");
+
+products.forEach(product => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="${product.image}" alt="${product.name}">
+    <div class="info">
+      <div class="title">${product.name}</div>
+      <div class="price">${product.price}</div>
+      <a class="btn" href="${product.link}" target="_blank">Falar com o vendedor</a>
+    </div>
+  `;
+
+  container.appendChild(card);
+});
+
+</script>
 
 </body>
 </html>
+
